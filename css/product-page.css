@@ -668,3 +668,90 @@ a[data-store-link]:hover {
     opacity: 1;
 }
 
+
+/* =========================================================
+   AUTHENTICITY NOTICE POPUP
+   Shown right after the Medical Disclaimer is accepted.
+   Click anywhere (or press Esc) to close.
+========================================================= */
+.authenticity-popup {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(10, 6, 4, .82);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+.authenticity-popup--visible { opacity: 1; }
+.authenticity-popup--closing { opacity: 0; transition: opacity .45s ease; }
+.authenticity-popup img {
+    transform: scale(.92) translateY(18px);
+    opacity: 0;
+    transition: transform .7s cubic-bezier(.2, .8, .2, 1), opacity .6s ease;
+    display: block;
+    max-width: 100%;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+.authenticity-popup-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, .8);
+    font-size: 13px;
+    pointer-events: none;
+}
+
+.authenticity-popup--visible img { transform: scale(1) translateY(0); opacity: 1; }
+.authenticity-popup--closing img { transform: scale(.96); opacity: 0; transition: transform .45s ease, opacity .4s ease; }
+@media (prefers-reduced-motion: reduce) {
+    .authenticity-popup, .authenticity-popup img { transition-duration: .01s; }
+}
+
+/* ---- Authenticity popup: mobile responsive ---- */
+.authenticity-popup {
+    padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: contain;
+}
+.authenticity-popup img {
+    max-height: 90vh;
+    max-height: 90dvh;
+    object-fit: contain;
+}
+.authenticity-popup-close {
+    position: absolute;
+    top: max(10px, env(safe-area-inset-top));
+    right: max(10px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .6);
+    color: #fff;
+    font-size: 26px;
+    line-height: 44px;
+    text-align: center;
+    cursor: pointer;
+    z-index: 2;
+}
+@media (max-width: 700px) {
+    .authenticity-popup { padding-left: 8px; padding-right: 8px; }
+    .authenticity-popup img { width: 100%; border-radius: 10px; }
+    .authenticity-popup-hint { bottom: max(14px, env(safe-area-inset-bottom)); font-size: 12px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+    .authenticity-popup { padding-top: 8px; padding-bottom: 8px; }
+    .authenticity-popup img { max-height: 96vh; max-height: 96dvh; width: auto; }
+    .authenticity-popup-hint { display: none; }
+}

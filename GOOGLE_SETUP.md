@@ -1,7 +1,7 @@
 # iCoffee Google launch setup
 
 ## 1) Google Analytics 4
-1. Create a GA4 web data stream for `https://www.icoffeex.com/`.
+1. Create a GA4 web data stream for `https://icoffeex.com/`.
 2. Copy the Measurement ID (`G-XXXXXXXXXX`).
 3. Open `js/analytics.js` and replace the placeholder `G-XXXXXXXXXX` with the real ID.
 4. Upload the updated file and test Realtime in GA4.
@@ -17,7 +17,7 @@ Recommended verification: Domain property.
 2. Add property: `icoffeex.com` (Domain property, covers the `www` host too).
 3. Choose DNS verification and add Google's TXT record at your domain DNS provider.
 4. After verification, submit:
-   `https://www.icoffeex.com/sitemap.xml`
+   `https://icoffeex.com/sitemap.xml`
 
 HTML fallback placeholder is present in `index.html`:
 `<meta name="google-site-verification" content="PASTE_GOOGLE_SEARCH_CONSOLE_CODE_HERE">`
@@ -34,7 +34,7 @@ Confirm the events above appear.
 ## 4) Indexing checklist
 - [ ] Domain resolves on HTTPS.
 - [ ] HTTP redirects to HTTPS.
-- [ ] One canonical host is selected: `https://www.icoffeex.com` (apex `icoffeex.com` redirects to it).
+- [ ] One canonical host is selected: `https://icoffeex.com` (apex `icoffeex.com` redirects to it).
 - [ ] `robots.txt` is reachable.
 - [ ] `sitemap.xml` is reachable and contains canonical URLs only.
 - [ ] Search Console domain property is verified.

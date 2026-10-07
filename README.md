@@ -22,7 +22,7 @@ The site is a folder of static files — upload the whole directory as-is.
 
 **GitHub Pages / Netlify / Cloudflare Pages:** `CNAME` already contains
 `www.icoffeex.com`. Point the DNS record for `www` at your host, and set an apex
-redirect so `icoffeex.com` → `https://www.icoffeex.com` (every canonical URL,
+redirect so `icoffeex.com` → `https://icoffeex.com` (every canonical URL,
 Open Graph tag and structured-data ID uses the `www` form).
 
 Serve over HTTPS. Nothing else is required.
