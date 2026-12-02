@@ -1,1 +1,55 @@
 
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "assets/uploads"
+public_folder: "/assets/uploads"
+
+site_url: "https://icoffeex.com"
+
+collections:
+  - name: "pages"
+    label: "Website Pages"
+    files:
+      - name: "home"
+        label: "Homepage"
+        file: "content/home.yml"
+        fields:
+          - { label: "Main Heading", name: "heading", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Main Image", name: "image", widget: "image" }
+          - label: "Buttons"
+            name: "buttons"
+            widget: "list"
+            fields:
+              - { label: "Button Text", name: "text", widget: "string" }
+              - { label: "Button Link", name: "url", widget: "string" }
+
+      - name: "black"
+        label: "iCoffee Black"
+        file: "content/black.yml"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Product Image", name: "image", widget: "image" }
+          - label: "Buttons"
+            name: "buttons"
+            widget: "list"
+            fields:
+              - { label: "Button Text", name: "text", widget: "string" }
+              - { label: "Button Link", name: "url", widget: "string" }
+
+      - name: "creamer"
+        label: "iCoffee Creamer"
+        file: "content/creamer.yml"
+        fields:
+          - { label: "Heading", name: "heading", widget: "string" }
+          - { label: "Description", name: "description", widget: "text" }
+          - { label: "Product Image", name: "image", widget: "image" }
+          - label: "Buttons"
+            name: "buttons"
+            widget: "list"
+            fields:
+              - { label: "Button Text", name: "text", widget: "string" }
+              - { label: "Button Link", name: "url", widget: "string" }
