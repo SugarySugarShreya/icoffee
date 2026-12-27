@@ -2,15 +2,14 @@
   "homepage": {
     "heading": "Discover iCoffee",
     "buttonText": "Shop Now",
-    "buttonLink": "https://store.indusviva.com/?id=1136006&token=MTEzNjAwNi8xNzExMDM0Nzg="
+    "buttonLink": "https://example.com"
   },
-
   "products": [
     {
       "name": "iCoffee Black",
       "description": "Your product description",
-      "buttonText": "Shop Now",
-      "buttonLink": "https://store.indusviva.com/?id=1136006&token=MTEzNjAwNi8xNzExMDM0Nzg=",
+      "buttonText": "Shop Nowww",
+      "buttonLink": "https://example.com/black",
       "image": "/images/icoffee-black.png",
       "inStock": true
     },
@@ -18,12 +17,11 @@
       "name": "iCoffee Creamer",
       "description": "Your product description",
       "buttonText": "Explore Creamer",
-      "buttonLink": "https://store.indusviva.com/?id=1136006&token=MTEzNjAwNi8xNzExMDM0Nzg=",
+      "buttonLink": "https://example.com/creamer",
       "image": "/images/creamer.png",
       "inStock": true
     }
   ],
-
   "storeSettings": {
     "url": "https://store.indusviva.com/?id=1136006&token=MTEzNjAwNi8xNzExMDM0Nzg="
   }
