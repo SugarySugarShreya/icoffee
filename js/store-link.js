@@ -11,12 +11,15 @@ document.addEventListener('DOMContentLoaded', async function () {
     try {
         const response = await fetch('/content/site.json');
 
-        if (!response.ok) throw new Error('CMS data unavailable');
+        if (!response.ok) {
+            throw new Error('Could not load CMS settings');
+        }
 
         const data = await response.json();
 
         if (
-            data.storeSettings?.url &&
+            data.storeSettings &&
+            typeof data.storeSettings.url === 'string' &&
             data.storeSettings.url.startsWith('https://')
         ) {
             storeUrl = data.storeSettings.url;
@@ -26,8 +29,8 @@ document.addEventListener('DOMContentLoaded', async function () {
         console.warn('Using default store URL:', error);
     }
 
-    document.querySelectorAll('[data-store-link]').forEach(function (el) {
-        el.href = storeUrl;
+    document.querySelectorAll('[data-store-link]').forEach(function (link) {
+        link.href = storeUrl;
     });
 
 });
