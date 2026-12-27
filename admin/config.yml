@@ -1,4 +1,3 @@
-
 backend:
   name: git-gateway
   branch: main
@@ -16,6 +15,7 @@ collections:
         label: "Homepage & Products"
         file: "content/site.json"
         format: "json"
+
         fields:
           - label: "Homepage"
             name: "homepage"
@@ -24,9 +24,11 @@ collections:
               - label: "Heading"
                 name: "heading"
                 widget: "string"
+
               - label: "Button Text"
                 name: "buttonText"
                 widget: "string"
+
               - label: "Button Link"
                 name: "buttonLink"
                 widget: "string"
@@ -38,18 +40,31 @@ collections:
               - label: "Product Name"
                 name: "name"
                 widget: "string"
+
               - label: "Description"
                 name: "description"
                 widget: "text"
+
               - label: "Button Text"
                 name: "buttonText"
                 widget: "string"
+
               - label: "Button Link"
                 name: "buttonLink"
                 widget: "string"
+
               - label: "Product Image"
                 name: "image"
                 widget: "image"
+
               - label: "In Stock"
                 name: "inStock"
                 widget: "boolean"
+
+          - label: "Store Settings"
+            name: "storeSettings"
+            widget: "object"
+            fields:
+              - label: "Main Store URL"
+                name: "url"
+                widget: "string"
