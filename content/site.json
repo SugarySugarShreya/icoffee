@@ -1,0 +1,25 @@
+{
+  "homepage": {
+    "heading": "Discover iCoffee",
+    "buttonText": "Shop Now",
+    "buttonLink": "https://example.com"
+  },
+  "products": [
+    {
+      "name": "iCoffee Black",
+      "description": "Your product description",
+      "buttonText": "Shop Now",
+      "buttonLink": "https://example.com/black",
+      "image": "/images/icoffee-black.png",
+      "inStock": true
+    },
+    {
+      "name": "iCoffee Creamer",
+      "description": "Your product description",
+      "buttonText": "Explore Creamer",
+      "buttonLink": "https://example.com/creamer",
+      "image": "/images/creamer.png",
+      "inStock": true
+    }
+  ]
+}
