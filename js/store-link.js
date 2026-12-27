@@ -1,10 +1,8 @@
 /* =========================================================
    ICOFFEE STORE LINK — CMS CONNECTED
-   CMS URL takes priority. Existing URL is the fallback.
 ========================================================= */
 
-// KEEP YOUR EXISTING ICOFFEE_STORE_URL ASSIGNMENT HERE.
-// Copy the complete existing line from your old file.
+var ICOFFEE_STORE_URL = "https://store.indusviva.com/?id=1136006&token=MTEzNjAwNi8xNzExMDM0Nzg=";
 
 document.addEventListener('DOMContentLoaded', async function () {
 
@@ -13,26 +11,23 @@ document.addEventListener('DOMContentLoaded', async function () {
     try {
         const response = await fetch('/content/site.json');
 
-        if (!response.ok) {
-            throw new Error('CMS content could not be loaded');
-        }
+        if (!response.ok) throw new Error('CMS data unavailable');
 
         const data = await response.json();
 
         if (
-            data.storeSettings &&
-            data.storeSettings.url &&
+            data.storeSettings?.url &&
             data.storeSettings.url.startsWith('https://')
         ) {
             storeUrl = data.storeSettings.url;
         }
 
     } catch (error) {
-        console.warn('Using default iCoffee store link:', error);
+        console.warn('Using default store URL:', error);
     }
 
     document.querySelectorAll('[data-store-link]').forEach(function (el) {
-        el.setAttribute('href', storeUrl);
+        el.href = storeUrl;
     });
 
 });
