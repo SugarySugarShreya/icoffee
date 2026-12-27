@@ -3,53 +3,53 @@ backend:
   name: git-gateway
   branch: main
 
-media_folder: "assets/uploads"
-public_folder: "/assets/uploads"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
-site_url: "https://icoffeex.com"
+publish_mode: simple
 
 collections:
-  - name: "pages"
-    label: "Website Pages"
+  - name: "website"
+    label: "Website Management"
     files:
-      - name: "home"
-        label: "Homepage"
-        file: "content/home.yml"
+      - name: "settings"
+        label: "Homepage & Products"
+        file: "content/site.json"
+        format: "json"
         fields:
-          - { label: "Main Heading", name: "heading", widget: "string" }
-          - { label: "Description", name: "description", widget: "text" }
-          - { label: "Main Image", name: "image", widget: "image" }
-          - label: "Buttons"
-            name: "buttons"
-            widget: "list"
+          - label: "Homepage"
+            name: "homepage"
+            widget: "object"
             fields:
-              - { label: "Button Text", name: "text", widget: "string" }
-              - { label: "Button Link", name: "url", widget: "string" }
+              - label: "Heading"
+                name: "heading"
+                widget: "string"
+              - label: "Button Text"
+                name: "buttonText"
+                widget: "string"
+              - label: "Button Link"
+                name: "buttonLink"
+                widget: "string"
 
-      - name: "black"
-        label: "iCoffee Black"
-        file: "content/black.yml"
-        fields:
-          - { label: "Heading", name: "heading", widget: "string" }
-          - { label: "Description", name: "description", widget: "text" }
-          - { label: "Product Image", name: "image", widget: "image" }
-          - label: "Buttons"
-            name: "buttons"
+          - label: "Products"
+            name: "products"
             widget: "list"
             fields:
-              - { label: "Button Text", name: "text", widget: "string" }
-              - { label: "Button Link", name: "url", widget: "string" }
-
-      - name: "creamer"
-        label: "iCoffee Creamer"
-        file: "content/creamer.yml"
-        fields:
-          - { label: "Heading", name: "heading", widget: "string" }
-          - { label: "Description", name: "description", widget: "text" }
-          - { label: "Product Image", name: "image", widget: "image" }
-          - label: "Buttons"
-            name: "buttons"
-            widget: "list"
-            fields:
-              - { label: "Button Text", name: "text", widget: "string" }
-              - { label: "Button Link", name: "url", widget: "string" }
+              - label: "Product Name"
+                name: "name"
+                widget: "string"
+              - label: "Description"
+                name: "description"
+                widget: "text"
+              - label: "Button Text"
+                name: "buttonText"
+                widget: "string"
+              - label: "Button Link"
+                name: "buttonLink"
+                widget: "string"
+              - label: "Product Image"
+                name: "image"
+                widget: "image"
+              - label: "In Stock"
+                name: "inStock"
+                widget: "boolean"
