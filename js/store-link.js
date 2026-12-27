@@ -1,14 +1,38 @@
 /* =========================================================
-   STORE LINK — SINGLE SOURCE OF TRUTH
-   Every element with [data-store-link] across the entire site
-   gets its href updated automatically from this one place.
-   To change the store URL, edit ICOFFEE_STORE_URL below only.
+   ICOFFEE STORE LINK — CMS CONNECTED
+   CMS URL takes priority. Existing URL is the fallback.
 ========================================================= */
-var ICOFFEE_STORE_URL = "https://store.indusviva.com/?id=1136006&token=MTEzNjAwNi8xNzExMDM0Nzg=";
 
-document.addEventListener('DOMContentLoaded', function () {
-    var links = document.querySelectorAll('[data-store-link]');
-    links.forEach(function (el) {
-        el.setAttribute('href', ICOFFEE_STORE_URL);
+// KEEP YOUR EXISTING ICOFFEE_STORE_URL ASSIGNMENT HERE.
+// Copy the complete existing line from your old file.
+
+document.addEventListener('DOMContentLoaded', async function () {
+
+    let storeUrl = ICOFFEE_STORE_URL;
+
+    try {
+        const response = await fetch('/content/site.json');
+
+        if (!response.ok) {
+            throw new Error('CMS content could not be loaded');
+        }
+
+        const data = await response.json();
+
+        if (
+            data.storeSettings &&
+            data.storeSettings.url &&
+            data.storeSettings.url.startsWith('https://')
+        ) {
+            storeUrl = data.storeSettings.url;
+        }
+
+    } catch (error) {
+        console.warn('Using default iCoffee store link:', error);
+    }
+
+    document.querySelectorAll('[data-store-link]').forEach(function (el) {
+        el.setAttribute('href', storeUrl);
     });
+
 });
